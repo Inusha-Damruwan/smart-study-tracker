@@ -1,0 +1,164 @@
+/* UIX theme utilities inspired by UIexample/cover image */
+:root{
+  --uix-primary: #4f46e5; /* indigo-600 */
+  --uix-accent: #7c3aed; /* purple-600 */
+  --uix-soft: rgba(79,70,229,0.12);
+  --uix-card-from: rgba(99,102,241,0.08);
+  --uix-card-to: rgba(167,139,250,0.06);
+  --uix-text: #0f172a;
+  --uix-muted: #475569;
+}
+
+/* Dark theme overrides when html[data-theme="dark"] is present */
+html[data-theme="dark"]{
+  --uix-primary: #8b5cf6;
+  --uix-accent: #c084fc;
+  --uix-soft: rgba(139,92,246,0.12);
+  --uix-card-from: rgba(30,41,59,0.12);
+  --uix-card-to: rgba(17,24,39,0.08);
+  --uix-text: #e6eef8;
+  --uix-muted: #9aa7b8;
+}
+
+.uix-bg-gradient{
+  background: linear-gradient(180deg, rgba(79,70,229,0.12) 0%, rgba(124,58,237,0.06) 100%);
+}
+
+.uix-glass{
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,250,255,0.7));
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid rgba(79,70,229,0.08);
+  color: var(--uix-text);
+}
+
+.uix-card{
+  background: linear-gradient(180deg,var(--uix-card-from),var(--uix-card-to));
+  border: 1px solid rgba(79,70,229,0.06);
+  box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+}
+
+.uix-card-soft{
+  background: rgba(99,102,241,0.04);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.uix-accent-border{
+  box-shadow: 0 10px 40px rgba(79,70,229,0.12);
+  border-radius: 18px;
+}
+
+.uix-fade-up{
+  transform: translateY(6px);
+  opacity: 0;
+  animation: uixFadeUp 420ms ease forwards;
+}
+
+@keyframes uixFadeUp{
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.uix-pill {
+  border-radius: 9999px;
+  padding: 4px 10px;
+  background: linear-gradient(90deg,var(--uix-primary),var(--uix-accent));
+  color: white;
+  font-weight: 600;
+}
+
+.uix-avatar{
+  background: linear-gradient(135deg,var(--uix-primary),var(--uix-accent));
+  color: white;
+  box-shadow: 0 6px 20px rgba(124,58,237,0.18);
+}
+
+.uix-strong-text{ color: var(--uix-text); font-weight: 600 }
+.uix-muted-text{ color: var(--uix-muted); }
+
+/* Staggered entrance animation */
+.uix-stagger{
+  opacity: 0;
+  transform: translateY(8px);
+  animation: uixPop 420ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+@keyframes uixPop{
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover raise (lift) */
+.uix-raise{
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms, background 220ms;
+}
+.uix-raise:hover{
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(15,23,42,0.12);
+}
+
+/* Active press feedback */
+.uix-press:active{
+  transform: translateY(-2px) scale(0.985) !important;
+}
+
+/* small pulsing status */
+.uix-pulse{
+  position: relative;
+}
+.uix-pulse::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  transform: translate(-50%,-50%) scale(1);
+  opacity: 0.28;
+  animation: uixPulse 1200ms ease-out infinite;
+}
+@keyframes uixPulse{
+  0% { transform: translate(-50%,-50%) scale(1); opacity: 0.28 }
+  70% { transform: translate(-50%,-50%) scale(2.2); opacity: 0 }
+  100% { transform: translate(-50%,-50%) scale(2.4); opacity: 0 }
+}
+
+/* Avatar growth when its parent card is hovered */
+.task-card .uix-avatar{
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
+}
+.task-card:hover .uix-avatar{
+  transform: scale(1.12);
+  box-shadow: 0 12px 30px rgba(79,70,229,0.18);
+}
+
+/* subtle title underline on hover */
+.task-card:hover .task-title{ text-decoration: underline; text-decoration-color: rgba(79,70,229,0.12) }
+
+
+/* Animated cursor styles */
+.uix-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--uix-primary);
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), background 180ms;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.18);
+}
+.uix-cursor.uix-cursor--hover{
+  transform: translate(-50%, -50%) scale(2.6);
+  background: var(--uix-accent);
+  box-shadow: 0 12px 28px rgba(124,58,237,0.18);
+}
+.uix-cursor.uix-cursor--active{
+  transform: translate(-50%, -50%) scale(0.8);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
