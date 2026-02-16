@@ -1,4 +1,10 @@
-# Task UI (React + Tailwind)
+Smart Study Tracker (React + Vite + Tailwind CSS)
+Tech Stack:
+- React
+- Vite
+- Tailwind CSS
+- JavaScript (ES6)
+
 
 This repo contains a frontend-only React app scaffolded with Vite and Tailwind CSS. It implements a dashboard-style task calendar UI (static/mock data) following the provided prompt.
 
