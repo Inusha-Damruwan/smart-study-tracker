@@ -16,31 +16,47 @@ function generateMonthGrid(month = 1, year = 2026){
   return cells
 }
 
-function taskMatchesDay(task, day){
-  // task.date can be a number (day of month), an ISO date string, or an object {day,month,year}
-  if(task == null) return false
-  if(typeof task.date === 'number') return task.date === day.num
-  if(typeof task.date === 'string'){
-    // Parse YYYY-MM-DD manually to avoid timezone shifts
-    const isoMatch = task.date.match(/^(\d{4})-(\d{2})-(\d{2})$/)
-    if(isoMatch){
-      const y = Number(isoMatch[1])
-      const m = Number(isoMatch[2])
-      const d = Number(isoMatch[3])
-      return d === day.num && m === day.month && y === day.year
+function normalizeDate(value){
+  if(!value) return null
+  try{
+    if(typeof value === 'string'){
+      const isoMatch = value.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+      if(isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`
     }
-    // Fallback to Date parsing for other formats
-    const parsed = new Date(task.date)
-    if(isNaN(parsed)) return false
-    return parsed.getDate() === day.num && (parsed.getMonth()+1) === day.month && parsed.getFullYear() === day.year
+    if(value instanceof Date) return value.toISOString().split('T')[0]
+    if(typeof value === 'object'){
+      if(value.year && value.month && value.day){
+        const mm = String(value.month).padStart(2,'0')
+        const dd = String(value.day).padStart(2,'0')
+        return `${value.year}-${mm}-${dd}`
+      }
+    }
+    const parsed = new Date(value)
+    if(isNaN(parsed)) return null
+    return parsed.toISOString().split('T')[0]
+  }catch(e){
+    return null
   }
-  if(typeof task.date === 'object'){
-    return (task.date.day === day.num) && (task.date.month === day.month) && (task.date.year === day.year)
-  }
-  return false
 }
 
-export default function CalendarView({tasks = [], month=2, year=2026}){
+function taskMatchesDay(task, day){
+  if(!task || !day) return false
+  // support multiple possible date fields (task vs plan)
+  const raw = task.studyDate || task.date || task.due || task.dueDate || task.targetDate || ''
+  const taskYMD = normalizeDate(raw)
+  const dayYMD = `${String(day.year).padStart(4,'0')}-${String(day.month).padStart(2,'0')}-${String(day.num).padStart(2,'0')}`
+  return taskYMD === dayYMD
+}
+
+export default function CalendarView({tasks = [], plans = [], month=2, year=2026, onPlanUpdated = ()=>{}, onPlanDeleted = ()=>{}}){
+  const combined = [...(tasks || []), ...(plans || [])].map(item => {
+    // attach handlers so DayCell/PlanItem can call them
+    if(item && item.studyDate){
+      return { ...item, onUpdated: onPlanUpdated, onDeleted: onPlanDeleted }
+    }
+    return item
+  })
+  console.log('CALENDAR ITEMS:', combined)
   const days = generateMonthGrid(month, year)
   const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December']
 
@@ -50,14 +66,14 @@ export default function CalendarView({tasks = [], month=2, year=2026}){
     days.forEach(day => {
       if(day){
         const dayKey = `${day.year}-${String(day.month).padStart(2,'0')}-${String(day.num).padStart(2,'0')}`
-        const dayTasks = tasks.filter(t => taskMatchesDay(t, day))
+        const dayTasks = combined.filter(t => taskMatchesDay(t, day))
         if(dayTasks.length > 0){
           mapping[dayKey] = dayTasks.map(t => t.title)
         }
       }
     })
     console.log('[Calendar Debug]', mapping)
-  }, [tasks, days])
+  }, [combined, days])
 
   return (
     <div>
@@ -77,7 +93,7 @@ export default function CalendarView({tasks = [], month=2, year=2026}){
 
       <div className="grid grid-cols-7 gap-3 mt-3">
         {days.map((day, idx) => (
-          <DayCell key={idx} day={day} tasks={day ? tasks.filter(t => taskMatchesDay(t, day)) : []} />
+          <DayCell key={idx} day={day} tasks={day ? combined.filter(t => taskMatchesDay(t, day)) : []} />
         ))}
       </div>
     </div>

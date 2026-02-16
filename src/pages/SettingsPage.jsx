@@ -29,7 +29,7 @@ export default function SettingsPage(){
         </div>
 
         <div className="pt-4 border-t border-white/6">
-          <button onClick={()=>{ localStorage.removeItem('user'); navigate('/') }} className="px-4 py-2 rounded bg-red-400 text-white">Logout</button>
+          <button onClick={()=>{ localStorage.removeItem('token'); navigate('/login') }} className="px-4 py-2 rounded bg-red-400 text-white">Logout</button>
         </div>
       </div>
     </div>

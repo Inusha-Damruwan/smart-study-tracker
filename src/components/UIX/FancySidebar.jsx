@@ -3,7 +3,8 @@ import { NavLink } from 'react-router-dom'
 import '../../uix/uix.css'
 
 const MENU = [
-  { to: '/', label: 'My Academic Tasks', icon: '📚', color: 'from-blue-500 to-cyan-500' },
+  { to: '/', label: 'Dashboard', icon: '🏠', color: 'from-blue-500 to-cyan-500' },
+  { to: '/tasks', label: 'Tasks', icon: '📝', color: 'from-teal-500 to-green-500' },
   { to: '/goals', label: 'Academic Goals', icon: '🎯', color: 'from-purple-500 to-pink-500' },
   { to: '/monthly', label: 'Monthly Study Plan', icon: '📅', color: 'from-orange-500 to-red-500' }
 ]

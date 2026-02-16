@@ -1,9 +1,9 @@
 
+@import './uix/uix.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import './uix/uix.css';
 
 :root {
   --bg: #f8fafc;
